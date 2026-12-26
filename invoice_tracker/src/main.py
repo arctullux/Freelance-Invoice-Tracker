@@ -30,8 +30,9 @@ def createInvoice():
                      invoiceStatus,
                      amountDue,
                   
-                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''')
+                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (name, affiliation, services, due_date, date_issued, client_phone_number, client_email_address, client_billing_address, invoice_status, amount_due))
 
+    dbConnection.commit()
 def deleteInvoice(invoiceID):
     pass
     
@@ -48,10 +49,11 @@ def printMenu():
 def main():
     choice = None
     while choice != "4":
+        printMenu()
         choice = input("Choose an option from 1 - 4. > ")
         match choice:
             case "1":
-                print("Create an invoice.")
+                createInvoice()
             case "2":
                 print("Delete an invoice.")
             case "3":
