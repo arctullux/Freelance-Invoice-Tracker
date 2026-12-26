@@ -44,21 +44,22 @@ def editInvoice(invoiceID):
     dbConnection = sqlite3.connect("../db/invoices.db")
     dbCursor = dbConnection.cursor()
     choice = None
-    print("""What would you like to edit?
-        1) Full Name
-        2) Affiliation
-        3) Services
-        4) Due Date
-        5) Date Issued
-        6) Client Phone Number
-        7) Client Email Address
-        8) Client Billing Address
-        9) Invoice Status
-        10) Amount Due
-        11) Return to Main Menu
-    """)
-    choice = input("Option > ")
+
     while choice != '11':
+        print(f"""You are editing invoice ID #{invoiceID}. Choose a value.
+                1) Full Name
+                2) Affiliation
+                3) Services
+                4) Due Date
+                5) Date Issued
+                6) Client Phone Number
+                7) Client Email Address
+                8) Client Billing Address
+                9) Invoice Status
+                10) Amount Due
+                11) Return to Main Menu
+            """)
+        choice = input("Option > ")
         match choice:
             case '1':
                 currentNameFromQuery = dbCursor.execute("SELECT fullName FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
@@ -69,8 +70,53 @@ def editInvoice(invoiceID):
                 print(f"The fullName value with ID {invoiceID} has been changed from {currentNameFromQuery} to {newNameCommitted}")
                 return
             case '2':
+                currentAffiliationFromQuery = dbCursor.execute("SELECT affiliation FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newAffiliationValue = input(f"The current value for affiliation is {currentAffiliationFromQuery}. What is the new value? > ")
+                dbCursor.execute("UPDATE Invoice SET affiliation = ? WHERE invoiceID = ?", (newAffiliationValue, invoiceID))
+                newAffiliationCommitted = dbCursor.execute("SELECT affiliation FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                dbConnection.commit()
+                print(f"The affiliation value with ID {invoiceID} has been changed from {currentAffiliationFromQuery} to {newAffiliationValue}")
+                return
+            case '3':
+                # services
+                currentServicesFromQuery = dbCursor.execute("SELECT services FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newServicesValue = input(f"The current value for services is {currentServicesFromQuery}. What is the new value? > ")
+                dbCursor.execute("UPDATE Invoice SET services = ? WHERE invoiceID = ?", (newServicesValue, invoiceID))
+                newServicesCommitted = dbCursor.execute("SELECT services FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                dbConnection.commit()
+                print(f"The services value ith ID {invoiceID} has been changed from {currentServicesFromQuery} to {newServicesValue}")
+                return
+            case '4':
+                currentDueDateFromQuery = dbCursor.execute("SELECT dueDate FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newDueDateValue = input(f"The current value for due date is {currentDueDateFromQuery}. What is the new value? > ")
+                dbCursor.execute("UPDATE Invoice SET dueDate = ? WHERE invoiceID = ?", (newDueDateValue, invoiceID))
+                newDueDateCommitted = dbCursor.execute("SELECT dueDate FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                dbConnection.commit()
+                print(f"The due date value with ID {invoiceID} has been changed from {currentDueDateFromQuery} to {newDueDateValue}")
+            case '5':
+                currentDateIssuedFromQuery = dbCursor.execute("SELECT dateIssued FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newDateIssuedValue = input(f"The current value for date issued is {currentDateIssuedFromQuery}. What is the new value? > ")
+                dbCursor.execute("UPDATE Invoice SET dateIssued = ? WHERE invoiceID = ?", (newDateIssuedValue, invoiceID))
+                newDateIssuedCommitted = dbCursor.execute("SELECT dateIssued FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                dbConnection.commit()
+                print(f"The date issued value with ID {invoiceID} has been changed from {currentDateIssuedFromQuery} to {newDateIssuedCommitted}")
+            case '6':
+                currentClientPhoneNumberFromQuery = dbCursor.execute("SELECT clientPhoneNumber FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newClientPhoneNumberValue = input(f"The current value for client phone number is {currentClientPhoneNumberFromQuery}. What is the new value? > ")
+                dbCursor.execute("UPDATE Invoice SET clientPhoneNumber = ? WHERE invoiceID = ?", (currentClientPhoneNumberFromQuery, invoiceID))
+                newClientPhoneNumberCommitted = dbCursor.execute("SELECT clientPhoneNumber FROM Invoice WHERE invoiceID = ?", invoiceID)
+                dbConnection.commit()
+                print(f"The client phone number value with ID {invoiceID} has been changed from {currentClientPhoneNumberFromQuery} to {newClientPhoneNumberCommitted}")
+            case '7':
+                pass
+            case '8':
+                pass
+            case '9':
+                pass
+            case '10':
                 pass
             case '11':
+
                 return
 
     dbConnection.close()
