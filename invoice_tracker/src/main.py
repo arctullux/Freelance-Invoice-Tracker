@@ -41,7 +41,29 @@ def deleteInvoice(invoiceID):
     pass
     
 def editInvoice(invoiceID):
-    pass
+    dbConnection = sqlite3.connect("../db/invoices.db")
+    dbCursor = dbConnection.cursor()
+    choice = None
+    print("""What would you like to edit?
+        1) Full Name
+        2) Affiliation
+        3) Services
+        4) Due Date
+        5) Date Issued
+        6) Client Phone Number
+        7) Client Email Address
+        8) Client Billing Address
+        9) Invoice Status
+        10) Amount Due
+        11) Return to Main Menu
+    """)
+    choice = input("Option > ")
+    while choice != '11':
+        match choice:
+            case '1':
+                currentNameFromQuery = dbCursor.execute("SELECT fullName FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                newNameValue = input(f"The current value for full name is {currentNameFromQuery}. What is the new value? > ")
+
 def selectInvoice(invoiceID):
     dbConnection = sqlite3.connect("../db/invoices.db")
     dbCursor = dbConnection.cursor()
