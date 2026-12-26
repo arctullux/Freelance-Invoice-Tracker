@@ -2,11 +2,10 @@
 
 import sqlite3
 
-dbConnection = sqlite3.connect("../db/invoices.db")
-dbCursor = dbConnection.cursor()
-
-# invoice ID format: I2026-00X
 def createInvoice():
+    dbConnection = sqlite3.connect("../db/invoices.db")
+    dbCursor = dbConnection.cursor()
+
     print("I am going to need some information.")
     name = input("What is the client's name? > ")
     affiliation = input("What company or organization is the client affiliated with? > ")
@@ -17,12 +16,22 @@ def createInvoice():
     client_email_address = input("Whats the client's email address? > ")
     client_billing_address = input("Whats the client's billing address? > ")
     invoice_status = input("What is the status? (new/upcoming/paid/overdue) > ")
-    
     amount_due = input("What is the amount due? ($x.xx) > ")
-    services = input("What services were/will be rendered? > ")
-    
-    
-    
+
+    dbCursor.execute('''INSERT INTO Invoice (
+                     fullName,
+                     affiliation,
+                     services,
+                     dueDate,
+                     dateIssued,
+                     clientPhoneNumber,
+                     clientEmailAddress,
+                     clientBillingAddress,
+                     invoiceStatus,
+                     amountDue,
+                  
+                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''')
+
 def deleteInvoice(invoiceID):
     pass
     
