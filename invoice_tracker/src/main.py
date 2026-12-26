@@ -63,18 +63,28 @@ def editInvoice(invoiceID):
             case '1':
                 currentNameFromQuery = dbCursor.execute("SELECT fullName FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
                 newNameValue = input(f"The current value for full name is {currentNameFromQuery}. What is the new value? > ")
-
-def selectInvoice(invoiceID):
-    dbConnection = sqlite3.connect("../db/invoices.db")
-    dbCursor = dbConnection.cursor()
-    dbQuery = dbCursor.execute("SELECT * FROM Invoice WHERE invoiceID=?", invoiceID)
-    dbResult = dbQuery.fetchone()
-    if dbResult is None:
-        print("Invoice does not exist.")
-    else:
-        print(dbQuery.fetchone())
+                dbCursor.execute("UPDATE Invoice SET fullName = ? WHERE invoiceID = ?", (newNameValue, invoiceID))
+                newNameCommitted = dbCursor.execute("SELECT fullName FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()[0]
+                dbConnection.commit()
+                print(f"The fullName value with ID {invoiceID} has been changed from {currentNameFromQuery} to {newNameCommitted}")
+                return
+            case '2':
+                pass
+            case '11':
+                return
 
     dbConnection.close()
+# def selectInvoice(invoiceID):
+#     dbConnection = sqlite3.connect("../db/invoices.db")
+#     dbCursor = dbConnection.cursor()
+#     dbQuery = dbCursor.execute("SELECT * FROM Invoice WHERE invoiceID=?", invoiceID)
+#     dbResult = dbQuery.fetchone()
+#     if dbResult is None:
+#         print("Invoice does not exist.")
+#     else:
+#         print(dbQuery.fetchone())
+#
+#     dbConnection.close()
 def printMenu():
     print("""Welcome to the Invoice Tracker. How can I be of assistance?
         1) Create an Invoice
@@ -93,10 +103,11 @@ def main():
             case "2":
                 print("Delete an invoice.")
             case "3":
-                print("Edit an invoice.")
-            case "c":
-                userInvoiceID = input("What is the invoice ID? > ")
-                selectInvoice(userInvoiceID)
+                invoiceID = input("Provide your invoice ID. > ")
+                editInvoice(invoiceID)
+            # case "c":
+            #     userInvoiceID = input("What is the invoice ID? > ")
+            #     selectInvoice(userInvoiceID)
             case "4":
                 print("Goodbye.")
                 break
