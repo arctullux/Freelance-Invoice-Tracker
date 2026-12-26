@@ -6,6 +6,7 @@ def createInvoice():
     dbConnection = sqlite3.connect("../db/invoices.db")
     dbCursor = dbConnection.cursor()
 
+
     print("I am going to need some information.")
     name = input("What is the client's name? > ")
     affiliation = input("What company or organization is the client affiliated with? > ")
@@ -26,11 +27,13 @@ def createInvoice():
                      dateIssued,
                      clientPhoneNumber,
                      clientEmailAddress,
-                     clientBillingAddess,
+                     clientBillingAddress,
                      invoiceStatus,
                      totalAmountDue
                      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (name, affiliation, services, due_date, date_issued, client_phone_number, client_email_address, client_billing_address, invoice_status, amount_due))
     dbConnection.commit()
+    print("Invoice created successfully.\n")
+
 def deleteInvoice(invoiceID):
     pass
     
