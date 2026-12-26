@@ -26,12 +26,10 @@ def createInvoice():
                      dateIssued,
                      clientPhoneNumber,
                      clientEmailAddress,
-                     clientBillingAddress,
+                     clientBillingAddess,
                      invoiceStatus,
-                     amountDue,
-                  
+                     totalAmountDue
                      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (name, affiliation, services, due_date, date_issued, client_phone_number, client_email_address, client_billing_address, invoice_status, amount_due))
-
     dbConnection.commit()
 def deleteInvoice(invoiceID):
     pass
