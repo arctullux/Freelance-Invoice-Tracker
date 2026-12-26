@@ -32,14 +32,27 @@ def createInvoice():
                      totalAmountDue
                      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)''', (name, affiliation, services, due_date, date_issued, client_phone_number, client_email_address, client_billing_address, invoice_status, amount_due))
     dbConnection.commit()
-    print("Invoice created successfully.\n")
 
+    print("Invoice created successfully.\n")
+    invoiceID = dbCursor.execute('SELECT invoiceID FROM Invoice ORDER BY invoiceID DESC LIMIT 1')
+    print(f"Your invoice ID is {invoiceID.fetchone()[0]}") # A tuple will be returned.
+    dbConnection.close()
 def deleteInvoice(invoiceID):
     pass
     
 def editInvoice(invoiceID):
     pass
+def selectInvoice(invoiceID):
+    dbConnection = sqlite3.connect("../db/invoices.db")
+    dbCursor = dbConnection.cursor()
+    dbQuery = dbCursor.execute("SELECT * FROM Invoice WHERE invoiceID=?", invoiceID)
+    dbResult = dbQuery.fetchone()
+    if dbResult is None:
+        print("Invoice does not exist.")
+    else:
+        print(dbQuery.fetchone())
 
+    dbConnection.close()
 def printMenu():
     print("""Welcome to the Invoice Tracker. How can I be of assistance?
         1) Create an Invoice
@@ -59,26 +72,9 @@ def main():
                 print("Delete an invoice.")
             case "3":
                 print("Edit an invoice.")
-            # case "c":
-                # dbCursor.execute("""CREATE TABLE IF NOT EXISTS Invoice (
-                    # InvoiceID TEXT,
-                    # fullName TEXT,
-                    # affiliation TEXT,
-                    # services TEXT,
-                    # dueDate TEXT,
-                    # dateIssued TEXT,
-                    # clientPhoneNumber TEXT,
-                    # clientEmailAddress TEXT,
-                    # clientBillingAddess TEXT,
-                    # invoiceStatus TEXT,
-                    # taxRequired TEXT,
-                    # otherFees TEXT,
-                    # totalAmountDue TEXT,
-                    # amountTendered TEXT,
-                    # paymentMethod TEXT
-                    # otherAmountTendered TEXT,
-                    # otherPayment TEXT
-                # )""")
+            case "c":
+                userInvoiceID = input("What is the invoice ID? > ")
+                selectInvoice(userInvoiceID)
             case "4":
                 print("Goodbye.")
                 break
