@@ -37,9 +37,40 @@ def createInvoice():
     invoiceID = dbCursor.execute('SELECT invoiceID FROM Invoice ORDER BY invoiceID DESC LIMIT 1')
     print(f"Your invoice ID is {invoiceID.fetchone()[0]}") # A tuple will be returned.
     dbConnection.close()
+    # ----[END OF FUNCTION]----
 def deleteInvoice(invoiceID):
-    pass
-    
+    dbConnection = sqlite3.connect("../db/invoices.db")
+    dbCursor = dbConnection.cursor()
+    choice = None
+    dbResult = dbCursor.execute("SELECT * FROM Invoice WHERE invoiceID = ?", invoiceID).fetchone()
+    print(f"""
+        The invoice you have selected for deletion with invoice ID # {invoiceID}:
+        Name: {dbResult[1]} 
+        Affiliation: {dbResult[2]}
+        Services: {dbResult[3]}
+        Due Date: {dbResult[4]}
+        Date Issued: {dbResult[5]}
+        Client's Phone Number: {dbResult[6]}
+        Client's Email Address: {dbResult[7]}
+        Client's Billing Address: {dbResult[8]}
+        Invoice Status: {dbResult[9]}
+        Total Amount Due: {dbResult[10]}
+        **************************************************************8
+        
+        Are you sure you would like to delete this invoice? You will not be able to reverse this action.
+    """)
+    # dbResult[0] is the invoice ID from SQL.
+    choice = input("(y/n) > ")
+    match choice:
+        case 'y':
+            dbCursor.execute("DELETE FROM Invoice WHERE invoiceID = ?", invoiceID)
+            dbConnection.commit()
+            print("The invoice has been deleted successfully. Returning to main menu...")
+            return
+        case 'n':
+            print(f"You have elected to not delete invoice #{invoiceID}. Returning to menu...")
+    dbConnection.close()
+    # ----[END OF FUNCTION]----
 def editInvoice(invoiceID):
     dbConnection = sqlite3.connect("../db/invoices.db")
     dbCursor = dbConnection.cursor()
@@ -140,17 +171,7 @@ def editInvoice(invoiceID):
                 return
 
     dbConnection.close()
-# def selectInvoice(invoiceID):
-#     dbConnection = sqlite3.connect("../db/invoices.db")
-#     dbCursor = dbConnection.cursor()
-#     dbQuery = dbCursor.execute("SELECT * FROM Invoice WHERE invoiceID=?", invoiceID)
-#     dbResult = dbQuery.fetchone()
-#     if dbResult is None:
-#         print("Invoice does not exist.")
-#     else:
-#         print(dbQuery.fetchone())
-#
-#     dbConnection.close()
+    # ----[END OF FUNCTION]----
 def printMenu():
     print("""Welcome to the Invoice Tracker. How can I be of assistance?
         1) Create an Invoice
@@ -175,6 +196,6 @@ def main():
             case "4":
                 print("Goodbye.")
                 break
-    
+    # ----[END OF FUNCTION]----
 if __name__ == "__main__":
     main()
